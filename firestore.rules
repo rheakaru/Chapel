@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Nodes: public read, server-only write (Admin SDK bypasses rules)
+    match /nodes/{nodeId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // Visualizations: public read, server-only write
+    match /visualizations/{vizId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    // Conversations + essays: public read, server-only write
+    match /conversations/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /essays/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /saved_pictorials/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /saved_jigsaws/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /lineages/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
